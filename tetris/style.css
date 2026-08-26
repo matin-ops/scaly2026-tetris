@@ -130,3 +130,10 @@ canvas {
 .overlay button:hover {
   background: #a4ecff;
 }
+
+#new-highscore-hint {
+  margin: 0;
+  color: #ffd166;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}

@@ -21,6 +21,8 @@
       <div id="gameover-overlay" class="overlay hidden">
         <h2>GAME OVER</h2>
         <p>Punkte: <span id="final-score">0</span></p>
+        <p>Highscore: <span id="final-highscore">0</span></p>
+        <p id="new-highscore-hint" class="hidden">Neuer Highscore!</p>
         <button id="restart-btn">Neustart</button>
       </div>
     </div>
@@ -32,6 +34,7 @@
       </div>
       <div id="stats-panel">
         <p>Score<br><span id="score-display">0</span></p>
+        <p>Highscore<br><span id="highscore-display">0</span></p>
         <p>Level<br><span id="level-display">1</span></p>
         <p>Lines<br><span id="lines-display">0</span></p>
       </div>
@@ -52,6 +55,7 @@
   <script src="js/piece.js"></script>
   <script src="js/board.js"></script>
   <script src="js/renderer.js"></script>
+  <script src="js/sound.js"></script>
   <script src="js/game.js"></script>
   <script src="js/input.js"></script>
   <script src="js/main.js"></script>

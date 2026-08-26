@@ -20,6 +20,9 @@ class Game {
     this.flashTimer = 0;
     this.flashDuration = 300;
     this.pendingClear = false;
+    this.sound = new SoundManager();
+    this.highScore = Number(localStorage.getItem('tetris-highscore')) || 0;
+    this.isNewHighScore = false;
   }
 
   generateBag() {
@@ -63,6 +66,8 @@ class Game {
     this.dropInterval = getDropInterval(1);
     this.flashRows = [];
     this.pendingClear = false;
+    this.isNewHighScore = false;
+    document.getElementById('new-highscore-hint').classList.add('hidden');
     this.state = STATES.RUNNING;
     this.spawnPiece();
     this.updateUI();
@@ -86,8 +91,16 @@ class Game {
 
   gameOver() {
     this.state = STATES.GAME_OVER;
+    if (this.score > this.highScore) {
+      this.highScore = this.score;
+      this.isNewHighScore = true;
+      localStorage.setItem('tetris-highscore', this.highScore);
+    }
     document.getElementById('final-score').textContent = this.score;
+    document.getElementById('final-highscore').textContent = this.highScore;
+    document.getElementById('new-highscore-hint').classList.toggle('hidden', !this.isNewHighScore);
     document.getElementById('gameover-overlay').classList.remove('hidden');
+    this.sound.gameOver();
   }
 
   canMove(dx, dy, rotationState = this.current.rotationState) {
@@ -101,6 +114,7 @@ class Game {
       this.current.x += dx;
       this.current.y += dy;
       this.onSuccessfulMove();
+      if (dx !== 0) this.sound.move();
       return true;
     }
     return false;
@@ -116,6 +130,7 @@ class Game {
         this.current.x += ox;
         this.current.y += oy;
         this.onSuccessfulMove();
+        this.sound.rotate();
         return true;
       }
     }
@@ -150,6 +165,7 @@ class Game {
     const ghostY = this.getGhostY();
     this.score += (ghostY - this.current.y) * HARD_DROP_SCORE;
     this.current.y = ghostY;
+    this.sound.hardDrop();
     this.lockPiece();
     this.updateUI();
   }
@@ -184,12 +200,19 @@ class Game {
 
   finishClear() {
     const count = this.board.clearRows(this.flashRows);
+    const previousLevel = this.level;
     this.linesCleared += count;
     this.score += (LINE_SCORES[count] || 0) * this.level;
     this.level = Math.floor(this.linesCleared / LINES_PER_LEVEL) + 1;
     this.dropInterval = getDropInterval(this.level);
     this.flashRows = [];
     this.pendingClear = false;
+    if (count === 4) {
+      this.sound.tetris();
+    } else if (count > 0) {
+      this.sound.lineClear();
+    }
+    if (this.level > previousLevel) this.sound.levelUp();
     this.spawnPiece();
     this.updateUI();
   }
@@ -239,6 +262,7 @@ class Game {
 
   updateUI() {
     document.getElementById('score-display').textContent = this.score;
+    document.getElementById('highscore-display').textContent = this.highScore;
     document.getElementById('level-display').textContent = this.level;
     document.getElementById('lines-display').textContent = this.linesCleared;
   }
