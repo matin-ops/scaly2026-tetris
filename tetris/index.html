@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Tetris</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>TETRIS</h1>
+  <div id="game-container">
+    <div class="panel" id="hold-panel">
+      <h3>HOLD</h3>
+      <canvas id="hold-canvas"></canvas>
+    </div>
+
+    <div id="board-panel">
+      <canvas id="board-canvas"></canvas>
+      <div id="pause-overlay" class="overlay hidden">
+        <span>PAUSE</span>
+      </div>
+      <div id="gameover-overlay" class="overlay hidden">
+        <h2>GAME OVER</h2>
+        <p>Punkte: <span id="final-score">0</span></p>
+        <button id="restart-btn">Neustart</button>
+      </div>
+    </div>
+
+    <div class="panel" id="side-panel">
+      <div id="next-panel">
+        <h3>NEXT</h3>
+        <canvas id="next-canvas"></canvas>
+      </div>
+      <div id="stats-panel">
+        <p>Score<br><span id="score-display">0</span></p>
+        <p>Level<br><span id="level-display">1</span></p>
+        <p>Lines<br><span id="lines-display">0</span></p>
+      </div>
+      <div id="controls-hint">
+        <h4>Steuerung</h4>
+        <p>&larr; &rarr; Bewegen</p>
+        <p>&darr; Soft Drop</p>
+        <p>&uarr; Rotieren</p>
+        <p>Leertaste Hard Drop</p>
+        <p>C / Shift Hold</p>
+        <p>P Pause</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/constants.js"></script>
+  <script src="js/tetrominoes.js"></script>
+  <script src="js/piece.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

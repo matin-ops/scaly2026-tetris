@@ -1,0 +1,132 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: radial-gradient(circle at top, #1a1a2a 0%, #0a0a12 100%);
+  color: #eee;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+h1 {
+  letter-spacing: 0.4em;
+  margin: 0;
+  font-size: 28px;
+  color: #7ee0ff;
+  text-shadow: 0 0 12px rgba(126, 224, 255, 0.5);
+}
+
+#game-container {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+#hold-panel, #side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 120px;
+}
+
+h3, h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: #999;
+  text-transform: uppercase;
+}
+
+canvas {
+  display: block;
+  background: #12121c;
+  border-radius: 4px;
+}
+
+#board-panel {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+#board-canvas {
+  border: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+#stats-panel p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+#stats-panel span {
+  display: block;
+  font-size: 22px;
+  color: #fff;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+#controls-hint p {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(5, 5, 10, 0.82);
+  text-align: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay span {
+  font-size: 24px;
+  letter-spacing: 0.3em;
+  color: #7ee0ff;
+}
+
+.overlay h2 {
+  margin: 0;
+  color: #ff6b6b;
+  letter-spacing: 0.2em;
+}
+
+.overlay button {
+  padding: 8px 20px;
+  background: #7ee0ff;
+  color: #0a0a12;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.overlay button:hover {
+  background: #a4ecff;
+}
