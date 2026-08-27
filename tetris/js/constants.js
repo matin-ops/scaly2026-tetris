@@ -16,3 +16,18 @@ function getDropInterval(level) {
 }
 
 const STATES = { READY: 'READY', RUNNING: 'RUNNING', PAUSED: 'PAUSED', GAME_OVER: 'GAME_OVER' };
+
+const THEME_COLORS = {
+  dark: {
+    boardBg: '#12121c',
+    gridLine: 'rgba(255,255,255,0.05)',
+    cellBorder: 'rgba(255,255,255,0.15)',
+    flash: '#ffffff',
+  },
+  light: {
+    boardBg: '#f4f6fb',
+    gridLine: 'rgba(0,0,0,0.06)',
+    cellBorder: 'rgba(0,0,0,0.25)',
+    flash: '#2a2a3a',
+  },
+};

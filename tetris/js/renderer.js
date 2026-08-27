@@ -10,6 +10,12 @@ class Renderer {
     nextCanvas.height = 3 * 4 * CELL_SIZE;
     holdCanvas.width = 4 * CELL_SIZE;
     holdCanvas.height = 4 * CELL_SIZE;
+
+    this.theme = 'dark';
+  }
+
+  setTheme(theme) {
+    this.theme = theme;
   }
 
   drawCell(ctx, x, y, color, alpha = 1) {
@@ -18,7 +24,7 @@ class Renderer {
     ctx.globalAlpha = alpha;
     ctx.fillStyle = color;
     ctx.fillRect(px + 1, py + 1, CELL_SIZE - 2, CELL_SIZE - 2);
-    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.strokeStyle = THEME_COLORS[this.theme].cellBorder;
     ctx.lineWidth = 1;
     ctx.strokeRect(px + 1, py + 1, CELL_SIZE - 2, CELL_SIZE - 2);
     ctx.globalAlpha = 1;
@@ -26,7 +32,7 @@ class Renderer {
 
   drawGrid() {
     const ctx = this.boardCtx;
-    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.strokeStyle = THEME_COLORS[this.theme].gridLine;
     ctx.lineWidth = 1;
     for (let x = 0; x <= COLS; x++) {
       ctx.beginPath();
@@ -45,7 +51,7 @@ class Renderer {
   drawBoard(board, flashRows = [], flashAlpha = 1) {
     const ctx = this.boardCtx;
     ctx.clearRect(0, 0, COLS * CELL_SIZE, ROWS * CELL_SIZE);
-    ctx.fillStyle = '#12121c';
+    ctx.fillStyle = THEME_COLORS[this.theme].boardBg;
     ctx.fillRect(0, 0, COLS * CELL_SIZE, ROWS * CELL_SIZE);
 
     for (let y = 0; y < ROWS; y++) {
@@ -57,7 +63,7 @@ class Renderer {
 
     if (flashRows.length) {
       ctx.globalAlpha = flashAlpha;
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = THEME_COLORS[this.theme].flash;
       for (const y of flashRows) {
         ctx.fillRect(0, y * CELL_SIZE, COLS * CELL_SIZE, CELL_SIZE);
       }
