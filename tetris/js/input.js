@@ -17,6 +17,11 @@ function setupInput(game) {
       return;
     }
 
+    if (e.code === 'KeyG') {
+      game.toggleGhost();
+      return;
+    }
+
     if (game.state !== STATES.RUNNING) return;
 
     switch (e.code) {

@@ -23,6 +23,12 @@ class Game {
     this.sound = new SoundManager();
     this.highScore = Number(localStorage.getItem('tetris-highscore')) || 0;
     this.isNewHighScore = false;
+    this.ghostEnabled = localStorage.getItem('tetris-ghost') !== 'false';
+  }
+
+  toggleGhost() {
+    this.ghostEnabled = !this.ghostEnabled;
+    localStorage.setItem('tetris-ghost', this.ghostEnabled);
   }
 
   generateBag() {
@@ -253,7 +259,7 @@ class Game {
     this.renderer.drawBoard(this.board, this.flashRows, flashAlpha);
     if (this.current && !this.pendingClear) {
       const ghostY = this.getGhostY();
-      if (ghostY !== this.current.y) this.renderer.drawGhost(this.current, ghostY);
+      if (this.ghostEnabled && ghostY !== this.current.y) this.renderer.drawGhost(this.current, ghostY);
       this.renderer.drawPiece(this.current);
     }
     this.renderer.drawNextQueue(this.queue);
